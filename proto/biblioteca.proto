@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package biblioteca;
+
+service BibliotecaService {
+
+  rpc ListarLivrosDisponiveis(EmptyRequest) returns (ListarLivrosResponse);
+
+  rpc ReservarLivro(LivroUsuarioRequest) returns (StatusResponse);
+
+  rpc DevolverLivro(LivroUsuarioRequest) returns (StatusResponse);
+
+  rpc ListarLivrosUsuario(UsuarioRequest) returns (ListarLivrosResponse);
+}
+
+message EmptyRequest {}
+
+message LivroUsuarioRequest {
+  string titulo = 1;
+  string usuario = 2;
+}
+
+message UsuarioRequest {
+  string usuario = 1;
+}
+
+message ListarLivrosResponse {
+  repeated string titulos = 1;
+}
+
+message StatusResponse {
+  bool sucesso = 1;
+  string mensagem = 2;
+}
